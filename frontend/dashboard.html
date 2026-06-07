@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Home - Live Attendance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --BLUE-PRIMARY: #5887F9;
+            --WHITE: #FFFFFF;
+            --GREY-BG: #f4f6f9; /* Latar belakang body */
+            --DARK-TEXT: #333333;
+            --LIGHT-TEXT: #666666;
+            --GREY-BORDER: #E0E0E0;
+            --RED-LATE: #D9534F;
+            --GREEN-DOT: #4CAF50;
+            --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--FONT-FAMILY);
+            background-color: var(--GREY-BG);
+            color: var(--DARK-TEXT);
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            background-color: var(--WHITE);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            padding: 20px 25px; 
+            position: relative;
+        }
+
+        /* ----- HEADER PROFILE ----- */
+        .header-profile-wrapper {
+            margin-bottom: 20px;
+        }
+        
+        .header-profile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .profile-info {
+            display: flex;
+            align-items: center;
+            /* cursor: pointer; -- DIHAPUS */
+        }
+        
+        .profile-placeholder {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--GREY-BORDER);
+            margin-right: 15px;
+            background-image: url('https://via.placeholder.com/45'); 
+            background-size: cover;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: var(--DARK-TEXT);
+            font-size: 1.1em;
+        }
+        
+        .user-id {
+            font-size: 0.85em;
+            color: var(--LIGHT-TEXT);
+        }
+        
+        .logout-icon {
+            font-size: 1.5em;
+            color: var(--LIGHT-TEXT);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .logout-icon:hover {
+            color: var(--RED-LATE);
+        }
+
+        /* ----- SIDEBAR CSS (DIHAPUS) ----- */
+
+        /* ----- ATTENDANCE CARD ----- */
+        .attendance-card {
+            background: linear-gradient(135deg, var(--BLUE-PRIMARY), #3a6cd3);
+            border-radius: 15px;
+            padding: 25px;
+            color: var(--WHITE);
+            box-shadow: 0 8px 25px rgba(88, 135, 249, 0.4);
+            margin-bottom: 25px;
+        }
+        
+        .card-title {
+            font-size: 0.9em;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .live-time {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .live-date {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .office-hours {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+        
+        .hours-range {
+            font-weight: 600;
+            font-size: 1.1em;
+            opacity: 1;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: var(--GREEN-DOT);
+            border-radius: 50%;
+            margin-left: 8px;
+            box-shadow: 0 0 5px var(--GREEN-DOT);
+        }
+        
+        .clock-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .btn-clock {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            /* Penting untuk <a> tag agar terlihat seperti tombol */
+            text-decoration: none;
+            display: inline-block; 
+        }
+        
+        .btn-clock.in {
+            background-color: var(--WHITE);
+            color: var(--BLUE-PRIMARY);
+        }
+        
+        .btn-clock.out {
+            background-color: transparent;
+            color: var(--WHITE);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-clock.in:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .btn-clock.out:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Style untuk tombol saat dinonaktifkan */
+        .btn-clock.out:disabled {
+            background-color: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        /* Style untuk <a> tag yang dinonaktifkan */
+        .btn-clock.in.disabled {
+            background-color: #d1d1d1;
+            color: #888;
+            cursor: not-allowed;
+            opacity: 0.7;
+            pointer-events: none; /* Mencegah <a> tag diklik */
+        }
+
+
+        /* ===== TAMBAHAN: QUICK MENU ===== */
+        .quick-menu-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 kolom */
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--DARK-TEXT);
+        }
+
+        .icon-wrapper {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover .icon-wrapper {
+            transform: translateY(-3px);
+        }
+
+        .icon-wrapper i {
+            font-size: 1.4em;
+        }
+
+        .menu-title {
+            font-size: 0.75em; /* 12px */
+            font-weight: 500;
+            text-align: center;
+            color: var(--LIGHT-TEXT);
+        }
+        
+        
+        .history-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--DARK-TEXT);
+            margin-bottom: 20px;
+        }
+        
+        .history-title i {
+            margin-right: 8px;
+            color: var(--BLUE-PRIMARY);
+        }
+        
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--GREY-BG);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .history-date {
+            font-size: 0.9em;
+            color: var(--LIGHT-TEXT);
+            font-weight: 500;
+        }
+        
+        .history-time {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--DARK-TEXT);
+        }
+        
+        .history-time.late {
+            color: var(--RED-LATE);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        
+        <div class="header-profile-wrapper">
+            <div class="header-profile">
+                <div class="profile-info">
+                    <div class="profile-placeholder"></div>
+                    <div>
+                        <div class="user-name">Jacob Jones</div>
+                        <div class="user-id">12345678 - Junior UX Designer</div>
+                    </div>
+                </div>
+                <a href="login.html" class="logout-icon" aria-label="Logout">
+                    <i class="fas fa-sign-out-alt"></i> </a>
+            </div>
+        </div>
+
+        <div class="attendance-card">
+            <div class="card-title">Live Attendance</div>
+            
+            <div class="live-time">...</div>
+            <div class="live-date">...</div>
+
+            <div class="office-hours">
+                Office Hours
+                <div class="hours-range">08:00 AM - 05:00 PM <span class="dot-indicator"></span></div>
+            </div>
+            
+            <div class="clock-buttons">
+                <a href="clockin.html" id="btnClockIn" class="btn-clock in">Clock In</a>
+                <button id="btnClockOut" class="btn-clock out">Clock Out</button>
+            </div>
+        </div>
+
+        <div class="quick-menu-container">
+            
+            <a href="pengajuan-izin.html" class="menu-item">
+                <div class="icon-wrapper" style="background-color: #E6F0FF;">
+                    <i class="fas fa-file-alt" style="color: #5887F9;"></i>
+                </div>
+                <div class="menu-title">Pengajuan Izin</div>
+            </a>
+            
+            <a href="riwayat-izin.html" class="menu-item">
+                <div class="icon-wrapper" style="background-color: #FFF4E6;">
+                    <i class="fas fa-history" style="color: #FF9800;"></i>
+                </div>
+                <div class="menu-title">Riwayat Izin</div>
+            </a>
+
+            <a href="search.html" class="menu-item">
+                <div class="icon-wrapper" style="background-color: #E6F8F0;">
+                    <i class="fas fa-search" style="color: #4CAF50;"></i>
+                </div>
+                <div class="menu-title">Search</div>
+            </a>
+
+            <a href="profil.html" class="menu-item">
+                <div class="icon-wrapper" style="background-color: #F3E5F5;">
+                    <i class="fas fa-user" style="color: #9C27B0;"></i>
+                </div>
+                <div class="menu-title">Profil Saya</div>
+            </a>
+
+        </div>
+        <div class="history-section">
+            <div class="history-title">
+                <i class="fas fa-history"></i> Attendance History
+            </div>
+            
+            <div class="history-list">
+                <div class="history-item">
+                    <span class="history-date">Mon, 18 April 2023</span>
+                    <span class="history-time">08:00 - 05:00 PM</span>
+                </div>
+                <div class="history-item">
+                    <span class="history-date">Fri, 15 April 2023</span>
+                    <span class="history-time late">08:52 - 05:00 PM</span>
+                </div>
+                <div class="history-item">
+                    <span class="history-date">Thu, 14 April 2023</span>
+                    <span class="history-time">07:45 - 05:00 PM</span>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FUNGSI openNav() DAN closeNav() TELAH DIHAPUS
+
+        function updateLiveTime() {
+            const timeEl = document.querySelector('.live-time');
+            const dateEl = document.querySelector('.live-date');
+            if (!timeEl || !dateEl) return;
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const dateString = now.toLocaleDateString('en-GB', {
+                weekday: 'short', 
+                day: '2-digit', 
+                month: 'long', 
+                year: 'numeric'
+            });
+
+            timeEl.textContent = timeString;
+            dateEl.textContent = dateString.replace(/,/g, '');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLiveTime();
+            setInterval(updateLiveTime, 1000);
+
+            // --- LOGIKA BARU UNTUK ALUR CLOCK IN/OUT ---
+            const btnIn = document.getElementById('btnClockIn');
+            const btnOut = document.getElementById('btnClockOut');
+
+            // Ambil status dari localStorage. 
+            // Status: 'logged_out' (default), 'pending_clockin', 'clocked_in'
+            let attendanceStatus = localStorage.getItem('attendanceStatus') || 'logged_out';
+
+            function updateButtonStates() {
+                if (attendanceStatus === 'clocked_in') {
+                    // Jika SUDAH SELESAI clock in
+                    btnIn.classList.add('disabled'); // Nonaktifkan link <a>
+                    btnOut.disabled = false;         // Aktifkan tombol <button>
+                } else {
+                    // Jika BELUM clock in ('logged_out' atau 'pending_clockin')
+                    btnIn.classList.remove('disabled'); // Aktifkan link <a>
+                    btnOut.disabled = true;             // Nonaktifkan tombol <button>
+                }
+            }
+
+            // Atur status tombol saat halaman dimuat
+            updateButtonStates();
+
+            // Saat tombol "Clock In" (link <a>) diklik
+            btnIn.addEventListener('click', (e) => {
+                if (attendanceStatus === 'clocked_in') {
+                    e.preventDefault(); // Hentikan navigasi jika sudah clock in
+                    return;
+                }
+                // Set status ke 'pending' SEBELUM pindah halaman
+                // Ini menandakan user sedang dalam proses clock in
+                localStorage.setItem('attendanceStatus', 'pending_clockin');
+            });
+
+            // Saat tombol "Clock Out" diklik
+            btnOut.addEventListener('click', () => {
+                if (confirm('Apakah Anda yakin ingin Clock Out?')) {
+                    // Reset status kembali ke default
+                    localStorage.setItem('attendanceStatus', 'logged_out'); 
+                    attendanceStatus = 'logged_out'; // Update variabel lokal
+                    updateButtonStates(); // Update tombol di halaman ini
+                    alert('Anda berhasil Clock Out.');
+                }
+            });
+            // --- AKHIR LOGIKA BARU ---
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Karyawan - Live Attendance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --BLUE-PRIMARY: #5887F9;
+            --WHITE: #FFFFFF;
+            --GREY-BG: #f4f6f9;
+            --DARK-TEXT: #333333;
+            --LIGHT-TEXT: #666666;
+            --GREY-BORDER: #E0E0E0;
+            --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--FONT-FAMILY);
+            background-color: var(--GREY-BG);
+            display: flex;
+            justify-content: center;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            background-color: var(--WHITE);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header Halaman */
+        .page-header {
+            display: flex;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--GREY-BORDER);
+            background-color: var(--WHITE);
+            position: sticky; top: 0; z-index: 10;
+        }
+        .back-btn {
+            font-size: 1.2em;
+            color: var(--DARK-TEXT);
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .header-title {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* Area Konten */
+        .content-area {
+            padding: 20px 25px 25px 25px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--LIGHT-TEXT);
+        }
+        #search-bar {
+            width: 100%;
+            padding: 12px 15px 12px 40px; /* Padding kiri untuk ikon */
+            font-size: 1em;
+            border: 1px solid var(--GREY-BORDER);
+            border-radius: 8px;
+            background-color: #fcfcfc;
+        }
+        #search-bar:focus {
+            outline: none;
+            border-color: var(--BLUE-PRIMARY);
+            box-shadow: 0 0 5px rgba(88,135,249,0.3);
+        }
+        
+        /* Daftar Karyawan */
+        .list-container {
+            /* styles */
+        }
+        .employee-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid var(--GREY-BG);
+        }
+        .employee-item:last-child {
+            border-bottom: none;
+        }
+        .employee-item:hover {
+            background-color: #f8f8ff;
+        }
+        .profile-pic {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--GREY-BORDER);
+            background-size: cover;
+            background-position: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .employee-info .name {
+            font-weight: 600;
+            color: var(--DARK-TEXT);
+            margin-bottom: 3px;
+        }
+        .employee-info .position {
+            font-size: 0.9em;
+            color: var(--LIGHT-TEXT);
+        }
+
+        .no-results {
+            text-align: center;
+            color: var(--LIGHT-TEXT);
+            padding: 20px;
+        }
+
+
+        /* ===== MODAL (POPUP) STYLING ===== */
+        #modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            display: none; /* Sembunyi by default */
+        }
+        #modal-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--WHITE);
+            border-radius: 15px;
+            padding: 0;
+            z-index: 1001;
+            width: 90%;
+            max-width: 400px;
+            display: none; /* Sembunyi by default */
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            overflow: hidden; /* Agar radius di-apply ke header */
+        }
+
+        #modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5em;
+            color: var(--LIGHT-TEXT);
+            text-decoration: none;
+            line-height: 1;
+        }
+        #modal-close-btn:hover {
+            color: var(--DARK-TEXT);
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            text-align: center;
+            border-bottom: 1px solid var(--GREY-BORDER);
+        }
+        .modal-profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin: 0 auto 15px auto;
+            border: 3px solid var(--WHITE);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        #modal-name {
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        #modal-position {
+            font-size: 0.95em;
+            color: var(--LIGHT-TEXT);
+            margin-top: 5px;
+        }
+
+        .modal-body {
+            padding: 20px 25px 25px 25px;
+        }
+        .modal-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .modal-info-item:last-child {
+            margin-bottom: 0;
+        }
+        .modal-info-icon {
+            font-size: 1.1em;
+            color: var(--BLUE-PRIMARY);
+            width: 30px;
+            text-align: center;
+            margin-right: 15px;
+        }
+        .modal-info-text .label {
+            font-size: 0.8em;
+            color: var(--LIGHT-TEXT);
+            display: block;
+            margin-bottom: 3px;
+        }
+        .modal-info-text .value {
+            font-size: 0.95em;
+            font-weight: 500;
+            color: var(--DARK-TEXT);
+        }
+
+        /* Kelas untuk menampilkan modal */
+        .modal-show {
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        
+        <div class="page-header">
+            <a href="dashboard.html" class="back-btn" aria-label="Kembali ke Dashboard">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <span class="header-title">Daftar Karyawan</span>
+        </div>
+
+        <div class="content-area">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-bar" placeholder="Cari nama karyawan...">
+            </div>
+
+            <div class="list-container" id="employee-list">
+                </div>
+        </div>
+
+    </div> <div id="modal-overlay"></div>
+    <div id="modal-popup">
+        <a href="#" id="modal-close-btn">&times;</a>
+        
+        <div class="modal-header">
+            <div class="modal-profile-pic" id="modal-pic"></div>
+            <div id="modal-name">Nama Karyawan</div>
+            <div id="modal-position">Jabatan</div>
+        </div>
+
+        <div class="modal-body">
+            
+            <div class="modal-info-item">
+                <i class="modal-info-icon fas fa-building"></i>
+                <div class="modal-info-text">
+                    <span class="label">Bagian</span>
+                    <span class="value" id="modal-department">...</span>
+                </div>
+            </div>
+
+            <div class="modal-info-item">
+                <i class="modal-info-icon fas fa-envelope"></i>
+                <div class="modal-info-text">
+                    <span class="label">Email</span>
+                    <span class="value" id="modal-email">...</span>
+                </div>
+            </div>
+
+            <div class="modal-info-item">
+                <i class="modal-info-icon fas fa-phone"></i>
+                <div class="modal-info-text">
+                    <span class="label">Kontak</span>
+                    <span class="value" id="modal-phone">...</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const mockEmployeeData = [
+            {
+                id: 1,
+                name: "Jacob Jones",
+                position: "Junior UX Designer",
+                department: "Product",
+                email: "jacob.jones@company.com",
+                phone: "0812-3456-7890",
+                picUrl: "https://via.placeholder.com/100/A0C4FF/333333?text=JJ"
+            },
+            {
+                id: 2,
+                name: "Esther Howard",
+                position: "Senior Web Developer",
+                department: "Engineering",
+                email: "esther.howard@company.com",
+                phone: "0812-1111-2222",
+                picUrl: "https://via.placeholder.com/100/FFDDC1/333333?text=EH"
+            },
+            {
+                id: 3,
+                name: "Robert Fox",
+                position: "Marketing Manager",
+                department: "Marketing",
+                email: "robert.fox@company.com",
+                phone: "0812-3333-4444",
+                picUrl: "https://via.placeholder.com/100/C1FFD7/333333?text=RF"
+            },
+            {
+                id: 4,
+                name: "Annette Black",
+                position: "HRD Staff",
+                department: "Human Resources",
+                email: "annette.black@company.com",
+                phone: "0812-5555-6666",
+                picUrl: "https://via.placeholder.com/100/D4C1FF/333333?text=AB"
+            },
+            {
+                id: 5,
+                name: "Wade Warren",
+                position: "Accountant",
+                department: "Finance",
+                email: "wade.warren@company.com",
+                phone: "0812-7777-8888",
+                picUrl: "https://via.placeholder.com/100/FFC1C1/333333?text=WW"
+            },
+            {
+                id: 6,
+                name: "Jane Cooper",
+                position: "QA Engineer",
+                department: "Engineering",
+                email: "jane.cooper@company.com",
+                phone: "0812-9999-0000",
+                picUrl: "https://via.placeholder.com/100/C1F5FF/333333?text=JC"
+            }
+        ];
+       
+        const searchBar = document.getElementById('search-bar');
+        const employeeList = document.getElementById('employee-list');
+        
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalPopup = document.getElementById('modal-popup');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        const modalPic = document.getElementById('modal-pic');
+        const modalName = document.getElementById('modal-name');
+        const modalPosition = document.getElementById('modal-position');
+        const modalDepartment = document.getElementById('modal-department');
+        const modalEmail = document.getElementById('modal-email');
+        const modalPhone = document.getElementById('modal-phone');
+
+
+        function renderList(dataToRender) {
+            employeeList.innerHTML = '';
+
+            if (dataToRender.length === 0) {
+                employeeList.innerHTML = '<div class="no-results">Nama tidak ditemukan.</div>';
+                return;
+            }
+
+            dataToRender.forEach(emp => {
+                const itemHTML = `
+                    <div class="employee-item" data-id="${emp.id}">
+                        <div class="profile-pic" style="background-image: url('${emp.picUrl}')"></div>
+                        <div class="employee-info">
+                            <div class="name">${emp.name}</div>
+                            <div class="position">${emp.position}</div>
+                        </div>
+                    </div>
+                `;
+                employeeList.innerHTML += itemHTML;
+            });
+        }
+
+        function showModal(employeeData) {
+            modalPic.style.backgroundImage = `url('${employeeData.picUrl}')`;
+            modalName.textContent = employeeData.name;
+            modalPosition.textContent = employeeData.position;
+            modalDepartment.textContent = employeeData.department;
+            modalEmail.textContent = employeeData.email;
+            modalPhone.textContent = employeeData.phone;
+
+            modalOverlay.classList.add('modal-show');
+            modalPopup.classList.add('modal-show');
+        }
+
+
+        function hideModal() {
+            modalOverlay.classList.remove('modal-show');
+            modalPopup.classList.remove('modal-show');
+        }
+
+
+        renderList(mockEmployeeData);
+
+        searchBar.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+
+            const filteredData = mockEmployeeData.filter(emp => {
+                return emp.name.toLowerCase().includes(searchTerm);
+            });
+
+            renderList(filteredData);
+        });
+
+        employeeList.addEventListener('click', (e) => {
+            const clickedItem = e.target.closest('.employee-item');
+            
+            if (clickedItem) {
+                const employeeId = clickedItem.dataset.id;
+                
+                const employeeData = mockEmployeeData.find(emp => emp.id == employeeId);
+                
+                if (employeeData) {
+                    showModal(employeeData);
+                }
+            }
+        });
+
+        modalCloseBtn.addEventListener('click', hideModal);
+        modalOverlay.addEventListener('click', hideModal);
+
+    });
+    </script>
+</body>
+</html>

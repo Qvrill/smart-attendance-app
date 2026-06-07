@@ -1,0 +1,130 @@
+/* Pengaturan Dasar */
+:root {
+    --primary-blue-light: #3A7BD5; /* Biru yang lebih cerah */
+    --primary-blue-dark: #2A498A;  /* Biru untuk gradasi/kedalaman */
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100vh; /* FULL HEIGHT di HP */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden; 
+    
+    /* BACKGROUND GRADASI BIRU */
+    background: linear-gradient(145deg, var(--primary-blue-light) 0%, var(--primary-blue-dark) 100%);
+}
+
+/* Responsif untuk Laptop/Desktop */
+@media (min-width: 768px) {
+    .login-container {
+        height: 85vh; /* Tinggi yang lebih pendek di laptop */
+        min-height: 600px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* 1. BAGIAN PUTIH BAWAH - Menggunakan pseudo-element untuk kurva yang menutupi */
+/* Elemen ini menciptakan area putih dari bawah ke atas dengan lekukan */
+.login-container::before {
+    content: '';
+    position: absolute;
+    bottom: 0; /* Pastikan menempel FULL di bagian bawah */
+    left: 0;
+    width: 100%;
+    height: 65%; /* Menentukan seberapa tinggi area putih (termasuk kurva) */
+    background-color: var(--white);
+    z-index: 1; /* Di bawah tombol dan teks, di atas latar belakang biru */
+    
+    /* Teknik untuk kurva diagonal yang halus (mirip bentuk S terbalik) */
+    /* border-top-left-radius dan border-top-right-radius yang besar menciptakan bentuk kurva */
+    border-top-left-radius: 50% 150px; 
+    border-top-right-radius: 50% 150px;
+}
+
+
+/* 2. Bagian Header (Teks Putih) */
+.header-section {
+    position: relative;
+    z-index: 3; /* Pastikan di atas semua lapisan */
+    color: var(--white);
+    flex-shrink: 0; /* Tidak menyusut */
+    padding-top: 50px; 
+    /* Sesuaikan tinggi agar area teks dan kurva putih tidak bertabrakan */
+    height: 35%; 
+}
+
+.header-text {
+    position: absolute;
+    top: 50%; /* Posisikan teks di tengah bagian header */
+    transform: translateY(-50%);
+    left: 15%;
+    right: 15%;
+}
+
+.system-name {
+    font-size: 0.9em; 
+    font-weight: 400;
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.app-name {
+    font-size: 2.8em; 
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* 3. Bagian Tombol (Tombol Login) */
+.button-section {
+    /* Bagian ini harus berada di area putih */
+    position: relative;
+    z-index: 4; 
+    /* Padding atas harus disesuaikan dengan tinggi kurva dan lekukan */
+    padding: 10px 40px 60px; 
+    flex-grow: 1; /* Memastikan mengambil sisa ruang di bawah kurva */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Memindahkan tombol ke bagian paling bawah */
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+
+    text-decoration: none; /* Menghilangkan garis bawah pada tautan */
+    display: block;        /* Agar tautan mengambil lebar penuh (seperti tombol block) */
+    text-align: center;
+    /* Gaya Tombol Login */
+    background-color: var(--white);
+    color: var(--primary-blue-light);
+    border: 1px solid #ddd; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+}
+
+.login-button:hover {
+    background-color: #f5f5f5;
+}

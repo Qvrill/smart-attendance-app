@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkCheck | PT. INDODARAT</title>
+    <style>
+        /* 🎨 Warna dan Variabel Dasar */
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark: #1e3a8a;
+            --white: #ffffff;
+            --gray-light: #f5f6fa;
+            --text-dark: #1f2937;
+        }
+
+        /* RESET & BODY */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--gray-light);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 🔷 Container utama full height tanpa radius */
+        .login-container {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            width: 100%;
+            max-width: 420px;
+            height: 100vh; /* Full tinggi layar */
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* HEADER ATAS */
+        .header-section {
+            flex: 1.2;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(160deg, var(--primary-dark), var(--primary-blue));
+        }
+
+        .header-text .system-name {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .header-text .app-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* BAGIAN PUTIH BAWAH */
+        .button-section {
+            flex: 1;
+            background-color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 0 40px;
+        }
+
+        /* Tombol Login */
+        .login-button {
+            width: 100%;
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-dark));
+            color: var(--white);
+            font-weight: 600;
+            padding: 15px 0;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary-blue));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .header-text .app-name {
+                font-size: 2rem;
+            }
+            .button-section {
+                padding: 0 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="header-section">
+            <div class="header-text">
+                <span class="system-name">WorkCheck System</span>
+                <h1 class="app-name">PT. INDODARAT</h1>
+            </div>
+        </div>
+
+        <div class="button-section">
+            <a href="login.html" class="login-button">Masuk Sekarang</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Live Attendance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --BLUE-PRIMARY: #5887F9;
+            --WHITE: #FFFFFF;
+            --GREY-BG: #f4f6f9;
+            --DARK-TEXT: #333333;
+            --LIGHT-TEXT: #666666;
+            --GREY-BORDER: #E0E0E0;
+            --RED: #D9534F;
+            --GREEN: #4CAF50;
+            --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--FONT-FAMILY);
+            background-color: var(--GREY-BG);
+            display: flex;
+            justify-content: center;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            background-color: var(--WHITE);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--GREY-BORDER);
+            background-color: var(--WHITE);
+            position: sticky; top: 0; z-index: 10;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        .back-btn {
+            font-size: 1.2em;
+            color: var(--DARK-TEXT);
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .header-title {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        .edit-btn {
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--BLUE-PRIMARY);
+            text-decoration: none;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .edit-btn.save-mode {
+            background-color: var(--BLUE-PRIMARY);
+            color: var(--WHITE);
+        }
+
+        .content-area {
+            padding: 25px;
+        }
+
+        /* Kartu Profil */
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        #pic-upload-input { display: none; }
+        .profile-pic-label {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            cursor: default;
+        }
+        .profile-pic-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: var(--GREY-BORDER);
+            background-image: url('https://via.placeholder.com/100'); 
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--WHITE);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .edit-pic-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background-color: var(--BLUE-PRIMARY);
+            color: var(--WHITE);
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            border: 2px solid var(--WHITE);
+        }
+        .profile-card.edit-mode .profile-pic-label {
+            cursor: pointer;
+        }
+        .profile-card.edit-mode .edit-pic-btn {
+            display: flex;
+        }
+        #profile-name {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        #profile-id-position {
+            font-size: 0.9em;
+            color: var(--LIGHT-TEXT);
+        }
+
+        
+        .info-list-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--GREY-BORDER);
+            padding-bottom: 10px;
+        }
+        #info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            background-color: var(--GREY-BG);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .info-icon {
+            font-size: 1.1em;
+            color: var(--BLUE-PRIMARY);
+            width: 30px;
+            text-align: center;
+            margin-right: 15px;
+        }
+        .info-text { flex-grow: 1; }
+        .info-label {
+            font-size: 0.8em;
+            color: var(--LIGHT-TEXT);
+            display: block;
+            margin-bottom: 3px;
+        }
+        .info-value {
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+        
+        /* ===== STYLING UNTUK MODE EDIT ===== */
+        .info-input {
+            width: 100%;
+            font-size: 0.95em;
+            font-weight: 500;
+            padding: 4px 6px;
+            border: 1px solid var(--GREY-BORDER);
+            border-radius: 4px;
+            font-family: var(--FONT-FAMILY);
+            display: none; 
+        }
+        
+        
+        .info-item.editable .info-value {
+            display: none;
+        }
+        .info-item.editable .info-input {
+            display: block; 
+        }
+        .info-item.editable {
+            background-color: #f0f4ff;
+        }
+        
+        
+        .btn-logout {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            border: 1px solid var(--RED);
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #FDECEA;
+            color: var(--RED);
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+        .btn-logout:hover {
+            background-color: var(--RED);
+            color: var(--WHITE);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        
+        <div class="page-header">
+            <div class="header-left">
+                <a href="dashboard.html" class="back-btn" aria-label="Kembali ke Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <span class="header-title">Profil Saya</span>
+            </div>
+            <a id="edit-save-btn" class="edit-btn">Edit</a>
+        </div>
+
+        <div class="content-area">
+
+            <div class="profile-card" id="profile-card">
+                <input type="file" id="pic-upload-input" accept="image/*">
+                
+                <label for="pic-upload-input" class="profile-pic-label" id="pic-label">
+                    <div class="profile-pic-wrapper" id="profile-pic-wrapper"></div>
+                    <div class="edit-pic-btn" aria-label="Ganti foto profil">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </label>
+                
+                <div id="profile-name">Memuat...</div>
+                <div id="profile-id-position">Memuat...</div>
+            </div>
+
+            <div class="info-list-container">
+                <div class="info-list-title">Detail Informasi</div>
+                <div id="info-list">
+                    
+                    <div class="info-item" id="item-email">
+                        <i class="info-icon fas fa-envelope"></i>
+                        <div class="info-text">
+                            <span class="info-label">Email</span>
+                            <span class="info-value" data-field="email">memuat...</span>
+                            <input type="email" class="info-input" data-field="email">
+                        </div>
+                    </div>
+
+                    <div class="info-item" id="item-phone">
+                        <i class="info-icon fas fa-phone"></i>
+                        <div class="info-text">
+                            <span class="info-label">Nomor Telepon</span>
+                            <span class="info-value" data-field="phone">memuat...</span>
+                            <input type="tel" class="info-input" data-field="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" id="item-joindate">
+                        <i class="info-icon fas fa-calendar-alt"></i>
+                        <div class="info-text">
+                            <span class="info-label">Tanggal Bergabung</span>
+                            <span class="info-value" data-field="joinDate">memuat...</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <a href="login.html" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+
+        </div> </div> <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        const STORAGE_KEY = 'userProfile';
+
+        const mockProfile = {
+            name: "Jacob Jones",
+            employeeId: "12345678",
+            position: "Junior UX Designer",
+            email: "jacob.jones@company.com",
+            phone: "0812-3456-7890",
+            joinDate: "2023-03-15",
+            profilePicUrl: "https://via.placeholder.com/100"
+        };
+
+        let currentUserProfile = {};
+        let isEditMode = false;
+
+        const editSaveBtn = document.getElementById('edit-save-btn');
+        const profileCard = document.getElementById('profile-card');
+        const picUploadInput = document.getElementById('pic-upload-input');
+        const picLabel = document.getElementById('pic-label');
+        const profilePicWrapper = document.getElementById('profile-pic-wrapper');
+        const nameEl = document.getElementById('profile-name');
+        const idPosEl = document.getElementById('profile-id-position');
+        const infoList = document.getElementById('info-list');
+        const emailItem = document.getElementById('item-email');
+        const phoneItem = document.getElementById('item-phone');
+
+        function loadProfile() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                return JSON.parse(savedData);
+            } else {
+                return mockProfile;
+            }
+        }
+
+        function saveProfile(profileData) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(profileData));
+        }
+
+        function formatTanggal(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString + 'T00:00:00');
+            return date.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        function displayProfile(user) {
+            if (user.profilePicUrl) {
+                profilePicWrapper.style.backgroundImage = `url('${user.profilePicUrl}')`;
+            }
+            nameEl.textContent = user.name;
+            idPosEl.textContent = `${user.employeeId} - ${user.position}`;
+
+            // Selalu update kedua elemen (span dan input)
+            emailItem.querySelector('.info-value').textContent = user.email;
+            emailItem.querySelector('.info-input').value = user.email;
+
+            phoneItem.querySelector('.info-value').textContent = user.phone;
+            phoneItem.querySelector('.info-input').value = user.phone;
+            
+            infoList.querySelector('[data-field="joinDate"]').textContent = formatTanggal(user.joinDate);
+        }
+
+        function setEditMode(editing) {
+            isEditMode = editing;
+            
+            if (isEditMode) {
+                editSaveBtn.textContent = 'Simpan';
+                editSaveBtn.classList.add('save-mode');
+                
+                profileCard.classList.add('edit-mode');
+                picUploadInput.disabled = false;
+                
+                emailItem.classList.add('editable');
+                phoneItem.classList.add('editable');
+                
+            } else {
+                editSaveBtn.textContent = 'Edit';
+                editSaveBtn.classList.remove('save-mode');
+                
+                profileCard.classList.remove('edit-mode');
+                picUploadInput.disabled = true;
+                
+                emailItem.classList.remove('editable');
+                phoneItem.classList.remove('editable');
+            }
+        }
+
+        editSaveBtn.addEventListener('click', () => {
+            if (isEditMode) {
+               
+                const newEmail = emailItem.querySelector('.info-input').value;
+                const newPhone = phoneItem.querySelector('.info-input').value;
+
+                currentUserProfile.email = newEmail;
+                currentUserProfile.phone = newPhone;
+
+                saveProfile(currentUserProfile);
+                displayProfile(currentUserProfile); 
+                setEditMode(false);
+                alert('Profil berhasil diperbarui!');
+
+            } else {
+                
+                setEditMode(true);
+            }
+        });
+
+        picUploadInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                alert('Silakan pilih file gambar (JPG, PNG, dll.)');
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = (e) => {
+                const base64Image = e.target.result;
+                profilePicWrapper.style.backgroundImage = `url('${base64Image}')`;
+                currentUserProfile.profilePicUrl = base64Image;
+               
+                saveProfile(currentUserProfile);
+            };
+            
+            reader.readAsDataURL(file);
+        });
+
+        
+        currentUserProfile = loadProfile();
+        displayProfile(currentUserProfile);
+        setEditMode(false); 
+
+    });
+    </script>
+</body>
+</html>

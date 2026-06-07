@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Izin - Live Attendance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ... SEMUA CSS DARI SEBELUMNYA ... */
+        :root {
+            --BLUE-PRIMARY: #5887F9; --WHITE: #FFFFFF; --GREY-BG: #f4f6f9;
+            --DARK-TEXT: #333333; --LIGHT-TEXT: #666666; --GREY-BORDER: #E0E0E0;
+            --RED: #D9534F; --GREEN: #4CAF50; --ORANGE: #FF9800;
+            --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--FONT-FAMILY); background-color: var(--GREY-BG); display: flex; justify-content: center; }
+        .main-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: var(--WHITE); box-shadow: 0 0 20px rgba(0, 0, 0, 0.05); }
+        .page-header { display: flex; align-items: center; padding: 20px 25px; border-bottom: 1px solid var(--GREY-BORDER); background-color: var(--WHITE); position: sticky; top: 0; z-index: 10; }
+        .back-btn { font-size: 1.2em; color: var(--DARK-TEXT); text-decoration: none; margin-right: 15px; }
+        .header-title { font-size: 1.2em; font-weight: 600; }
+        .content-area { padding: 25px; }
+        #list-pengajuan { display: flex; flex-direction: column; gap: 15px; }
+        .no-data { text-align: center; color: var(--LIGHT-TEXT); padding: 20px; }
+        .izin-item { display: flex; justify-content: space-between; align-items: center; background-color: #fdfdfd; border: 1px solid var(--GREY-BORDER); padding: 15px; border-radius: 10px; }
+        .izin-tipe { font-weight: 600; display: block; margin-bottom: 5px; }
+        .izin-tanggal { font-size: 0.9em; color: var(--LIGHT-TEXT); }
+        .izin-status { font-size: 0.8em; font-weight: 600; padding: 4px 10px; border-radius: 15px; margin-left: 10px; flex-shrink: 0; }
+        .izin-status.pending { color: var(--ORANGE); background-color: #FFF4E6; }
+        .izin-status.approved { color: var(--GREEN); background-color: #E6F8F0; }
+        .izin-status.rejected { color: var(--RED); background-color: #FDECEA; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="page-header">
+            <a href="dashboard.html" class="back-btn" aria-label="Kembali ke Dashboard">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <span class="header-title">Riwayat Izin</span>
+        </div>
+        <div class="content-area">
+            <div id="list-pengajuan">
+                </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const listPengajuan = document.getElementById('list-pengajuan');
+        const API_URL = 'http://localhost:3000/api/izin'; // URL Server
+
+        function formatTanggal(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString + 'T00:00:00');
+            return date.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        // --- FUNGSI READ: Ambil data dari server dan render ---
+        async function renderList() {
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('Gagal mengambil data');
+                
+                const requests = await response.json();
+
+                listPengajuan.innerHTML = '';
+                if (requests.length === 0) {
+                    listPengajuan.innerHTML = '<div class="no-data">Belum ada data pengajuan.</div>';
+                    return;
+                }
+
+                requests.forEach(req => {
+                    const statusClass = req.status.toLowerCase();
+                    const tglMulai = formatTanggal(req.mulai);
+                    const tglSelesai = formatTanggal(req.selesai);
+                    const tglTampil = (tglMulai === tglSelesai) ? tglMulai : `${tglMulai} - ${tglSelesai}`;
+                    
+                    const itemHTML = `
+                        <div class="izin-item" data-id="${req.id}">
+                            <div class="izin-info">
+                                <span class="izin-tipe">${req.tipe}</span>
+                                <span class="izin-tanggal">${tglTampil}</span>
+                            </div>
+                            <span class="izin-status ${statusClass}">${req.status}</span>
+                        </div>
+                    `;
+                    listPengajuan.innerHTML += itemHTML;
+                });
+            } catch (error) {
+                console.error('Error di renderList:', error);
+                listPengajuan.innerHTML = '<div class="no-data" style="color:red;">Gagal terhubung ke server.</div>';
+            }
+        }
+
+        // --- Render daftar saat halaman pertama kali dimuat ---
+        renderList();
+
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+/* WARNA DAN FONT (TIDAK BERUBAH) */
+:root {
+    --BLUE-PRIMARY: #5887F9;
+    --WHITE: #FFFFFF;
+    --GREY-BG: #f0f0f0;
+    --DARK-TEXT: #333333;
+    --LIGHT-TEXT: #666666;
+    --GREY-BORDER: #E0E0E0;
+    --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* REVISI KRUSIAL: Menambahkan box-sizing secara global */
+/* Ini memperbaiki masalah "mepet ke kanan" dengan memastikan padding dihitung dengan benar */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--FONT-FAMILY);
+    margin: 0;
+    padding: 0;
+    background-color: var(--DARK-TEXT); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.clockin-container {
+    width: 100%;
+    max-width: 450px; 
+    height: 100vh;
+    position: relative;
+    overflow: hidden; /* REVISI: Mencegah seluruh container di-scroll */
+    background-color: var(--GREY-BG); 
+    display: flex;
+    flex-direction: column;
+}
+
+/* KODE RESPONSif UNTUK LAPTOP (TIDAK BERUBAH) */
+@media (min-width: 768px) {
+    .clockin-container {
+        height: 85vh;
+        min-height: 700px; 
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.map-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(10%); 
+}
+
+.status-bar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 600;
+    color: var(--DARK-TEXT);
+    background-color: var(--WHITE);
+    padding: 2px 10px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 15;
+}
+
+/* ================== KARTU CLOCK IN (REVISI KRUSIAL) ================== */
+.clockin-card {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    
+    /* REVISI PENTING: Mengatur max-height dan overflow */
+    max-height: 75vh; /* Kartu tidak akan pernah lebih tinggi dari 75% layar */
+    overflow-y: auto;   /* Jika kontennya panjang (misal setelah ambil foto), KARTU ini yang scroll, bukan halaman */
+
+    padding: 20px 30px 40px; 
+    background-color: var(--WHITE);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+    z-index: 20; 
+}
+
+.card-header {
+    text-align: center;
+    font-size: 1.1em; 
+    font-weight: 600;
+    color: var(--BLUE-PRIMARY);
+    margin-bottom: 25px;
+}
+
+.location-group {
+    display: flex;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--GREY-BORDER); 
+    padding-bottom: 25px; 
+    margin-bottom: 25px;
+}
+
+.location-icon {
+    font-size: 1.5em;
+    color: var(--BLUE-PRIMARY);
+    margin-right: 15px;
+    margin-top: 2px;
+}
+
+.location-details {
+    flex-grow: 1;
+}
+
+.location-title {
+    font-weight: 600;
+    color: var(--DARK-TEXT);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.location-address {
+    font-size: 0.9em;
+    color: var(--DARK-TEXT); 
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* CSS PERBAIKAN NOTE (Tidak Berubah) */
+.note-group {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px dotted var(--GREY-BORDER); 
+    margin-bottom: px; 
+    padding-bottom: 10px; 
+    cursor: text; 
+}
+
+.note-icon {
+    font-size: 1.1em;
+    color: var(--DARK-TEXT);
+    margin-right: 15px;
+}
+
+.note-label {
+    flex-grow: 1; 
+    font-size: 0.95em;
+    color: var(--LIGHT-TEXT); 
+    font-weight: 500;
+}
+
+.hidden-note-input {
+    display: none;
+}
+/* --------------------------------- */
+
+.photo-group {
+    margin-bottom: 25px;
+}
+
+.hidden-input {
+    display: none;
+}
+
+.photo-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed var(--GREY-BORDER); 
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--BLUE-PRIMARY);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.photo-button:hover {
+    background-color: #f8f8ff;
+}
+
+.photo-button i {
+    margin-right: 10px;
+}
+
+.photo-preview {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.preview-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-clockin {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: var(--BLUE-PRIMARY);
+    color: var(--WHITE);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s;
+}
+
+.btn-clockin:hover {
+    background-color: #4072da;
+}

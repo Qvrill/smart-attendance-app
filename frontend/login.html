@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        
+        :root {
+            --BLUE-PRIMARY: #325691; 
+            --BLUE-LIGHT: #4d7cc9;   
+            --WHITE: #FFFFFF;
+            --GREY-BORDER: #E0E0E0;
+            --GREY-TEXT: #666666;
+            --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--FONT-FAMILY);
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 450px; 
+            height: 100vh; 
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--WHITE); 
+        }
+
+        @media (min-width: 768px) {
+            .login-container {
+                height: 100vh;
+                
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        .header-section {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background-image: url('https://images.pexels.com/photos/3184416/pexels-photo-3184416.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 2;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(50, 86, 145, 0.7);
+            z-index: 1;
+        }
+
+        .header-section::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--WHITE);
+            border-top-left-radius: 50% 100px;
+            border-top-right-radius: 50% 100px;
+            transform: translateY(50%);
+            z-index: 3;
+        }
+
+        .header-text {
+            position: relative;
+            z-index: 2;
+            color: var(--WHITE);
+            padding-left: 30px;
+        }
+
+        .header-text h1 {
+            font-size: 2.2em;
+            margin: 0;
+        }
+
+        .header-text p {
+            font-size: 1.0em;
+            margin: 5px 0 0;
+            opacity: 0.9;
+        }
+
+        
+        .login-card {
+            background-color: var(--WHITE);
+            padding: 30px;
+            padding-top: 80px;
+            flex-grow: 1;
+            z-index: 5;
+            margin-top: -100px;
+            position: relative;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .login-card {
+                margin-top: -120px;
+                border-radius: 0; /* Diubah */
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+                align-self: center;
+                width: 90%;
+                max-width: 380px;
+                flex-grow: 0;
+                padding-top: 40px;
+            }
+        }
+
+        
+        label {
+            display: block;
+            font-weight: 500;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--GREY-BORDER);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--BLUE-PRIMARY);
+            outline: none;
+        }
+
+        .password-group {
+            position: relative;
+        }
+
+        .password-group .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--GREY-TEXT);
+        }
+
+        
+        .form-options {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin: 15px 0 25px;
+            font-size: 0.9em;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input[type="checkbox"] {
+            margin-right: 8px;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--GREY-BORDER);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            top: 1px;
+        }
+
+       
+        .remember-me label {
+            margin-top: 0; 
+            margin-bottom: 0; 
+            font-weight: normal; 
+            color: var(--GREY-TEXT); 
+        }
+
+
+        .remember-me input[type="checkbox"]:checked {
+            background-color: var(--BLUE-PRIMARY);
+            border-color: var(--BLUE-PRIMARY);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: var(--BLUE-PRIMARY);
+            color: var(--WHITE);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s;
+        }
+
+        .login-button:hover {
+            background-color: #284470; 
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9em;
+            color: var(--GREY-TEXT);
+        }
+
+        .signup-link a {
+            color: var(--BLUE-PRIMARY);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="header-section">
+            <div class="header-text">
+                <h1>Welcome Back</h1>
+                <p>Login to your account</p>
+            </div>
+        </div>
+
+        <div class="login-card">
+            <form>
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="">
+
+                <label for="password">Password</label>
+                <div class="password-group">
+                    <input type="password" id="password" placeholder="">
+                    <i class="fas fa-eye-slash toggle-password" onclick="togglePassword()"></i>
+                </div>
+
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    </div>
+
+               <button type="submit" class="login-button" onclick="redirectToDashboard(event)">Login</button>
+
+            </form>
+
+            </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            }
+        }
+         function redirectToDashboard(event) {
+            event.preventDefault();
+       
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+           
+            if (user === "admin" && pass === "password") { 
+                 localStorage.setItem('isLoggedIn', 'true');
+                 localStorage.setItem('username', user); 
+                 window.location.href = "dashboard.html"; 
+            } else {
+                 alert("Username atau Password salah!");
+            }
+        }
+    </script>
+</body>
+</html>

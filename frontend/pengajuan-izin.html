@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Izin - Live Attendance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --BLUE-PRIMARY: #5887F9;
+            --WHITE: #FFFFFF;
+            --GREY-BG: #f4f6f9;
+            --DARK-TEXT: #333333;
+            --LIGHT-TEXT: #666666;
+            --GREY-BORDER: #E0E0E0;
+            --RED: #D9534F;
+            --GREEN: #4CAF50;
+            --ORANGE: #FF9800;
+            --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--FONT-FAMILY);
+            background-color: var(--GREY-BG);
+            display: flex;
+            justify-content: center;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            background-color: var(--WHITE);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        .page-header {
+            display: flex;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--GREY-BORDER);
+        }
+        .back-btn {
+            font-size: 1.2em;
+            color: var(--DARK-TEXT);
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .header-title {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        .content-area {
+            padding: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 1px solid var(--GREY-BORDER);
+            border-radius: 8px;
+            background-color: #fcfcfc;
+            font-family: var(--FONT-FAMILY);
+        }
+        .form-group textarea {
+            min-height: 80px;
+        }
+        .file-input-wrapper {
+            width: 100%;
+            padding: 12px;
+            border: 1px dashed var(--GREY-BORDER);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--LIGHT-TEXT);
+            cursor: pointer;
+        }
+        .form-group input[type="file"] {
+            display: none;
+        }
+        .file-name {
+            display: block;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: var(--BLUE-PRIMARY);
+            color: var(--WHITE);
+            margin-top: 25px;
+        }
+        
+        /* CSS untuk riwayat, divider, dll. TELAH DIHAPUS */
+
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        
+        <div class="page-header">
+            <a href="dashboard.html" class="back-btn" aria-label="Kembali ke Dashboard">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <span class="header-title">Pengajuan Izin</span>
+        </div>
+
+        <div class="content-area">
+
+            <div class="form-container">
+                <form id="form-izin">
+                    <div class="form-group">
+                        <label for="tipe-izin">Tipe Izin</label>
+                        <select id="tipe-izin" name="tipe-izin" required>
+                            <option value="">-- Pilih Tipe Izin --</option>
+                            <option value="Sakit">Sakit</option>
+                            <option value="Cuti Tahunan">Cuti Tahunan</option>
+                            <option value="Cuti Khusus">Cuti Khusus (Menikah, Duka, dll.)</option>
+                            <option value="Izin">Izin (Keperluan mendadak)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal-mulai">Tanggal Mulai</label>
+                        <input type="date" id="tanggal-mulai" name="tanggal-mulai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal-selesai">Tanggal Selesai</label>
+                        <input type="date" id="tanggal-selesai" name="tanggal-selesai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="keterangan">Keterangan</label>
+                        <textarea id="keterangan" name="keterangan" rows="3" placeholder="Tulis alasan atau keterangan..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Lampiran (Opsional)</label>
+                        <label for="lampiran" class="file-input-wrapper">
+                            <i class="fas fa-paperclip"></i>
+                            <span>Pilih file... (Mis: Surat Dokter)</span>
+                        </label>
+                        <input type="file" id="lampiran" name="lampiran">
+                        <span class="file-name" id="file-name-display"></span>
+                    </div>
+                    <button type="submit" class="btn-submit">Ajukan Izin</button>
+                </form>
+            </div>
+
+            </div> 
+    </div> 
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const formIzin = document.getElementById('form-izin');
+        const fileInput = document.getElementById('lampiran');
+        const fileNameDisplay = document.getElementById('file-name-display');
+
+        // Ambil data yang ADA di localStorage, atau buat array kosong jika tidak ada
+        let requests = JSON.parse(localStorage.getItem('izinRequests')) || [];
+
+        // --- Fungsi untuk menyimpan data ke localStorage ---
+        function saveRequests() {
+            localStorage.setItem('izinRequests', JSON.stringify(requests));
+        }
+
+        // --- FUNGSI CREATE: Handle submit form ---
+        formIzin.addEventListener('submit', (e) => {
+            e.preventDefault(); 
+
+            const tipe = document.getElementById('tipe-izin').value;
+            const mulai = document.getElementById('tanggal-mulai').value;
+            const selesai = document.getElementById('tanggal-selesai').value;
+            
+            if (new Date(selesai) < new Date(mulai)) {
+                alert("Tanggal Selesai tidak boleh sebelum Tanggal Mulai.");
+                return;
+            }
+
+            const newRequest = {
+                id: Date.now(),
+                tipe: tipe,
+                mulai: mulai,
+                selesai: selesai,
+                status: 'Pending' // Status default saat pengajuan
+            };
+
+            requests.push(newRequest); // Tambahkan ke array
+            saveRequests(); // Simpan ke localStorage
+            
+            // Beri notifikasi
+            alert('Pengajuan izin berhasil dikirim!');
+
+            formIzin.reset();
+            fileNameDisplay.textContent = '';
+            
+            // Alihkan pengguna ke halaman riwayat
+            window.location.href = 'riwayat-izin.html';
+        });
+
+        // --- Event listener untuk menampilkan nama file ---
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileNameDisplay.textContent = fileInput.files[0].name;
+            } else {
+                fileNameDisplay.textContent = '';
+            }
+        });
+
+        // --- Semua fungsi renderList, mockData, dan event listener 'Batal' TELAH DIHAPUS ---
+
+    });
+    </script>
+</body>
+</html>

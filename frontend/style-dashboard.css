@@ -1,0 +1,352 @@
+/* Warna dan Font Final */
+:root {
+    --BLUE-PRIMARY: #5887F9; 
+    --WHITE: #FFFFFF;
+    --GREY-BG: #f5f5f5;
+    --DARK-TEXT: #333333;
+    --LIGHT-TEXT: #999999;
+    --LATE-RED: #E74C3C; 
+    --FONT-FAMILY: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    font-family: var(--FONT-FAMILY);
+    margin: 0;
+    padding: 0;
+    background-color: var(--GREY-BG);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    position: relative; 
+}
+
+.main-container {
+    width: 100%;
+    max-width: 450px; 
+    min-height: 100vh;
+    background-color: var(--GREY-BG);
+    box-sizing: border-box;
+    padding-bottom: 30px;
+    position: relative; 
+    z-index: 1;
+}
+
+/* Responsif untuk Laptop/Desktop */
+@media (min-width: 768px) {
+    .main-container {
+        border-radius: 25px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        margin: 30px 0;
+        min-height: auto;
+        padding-bottom: 30px;
+    }
+}
+
+/* ================== SIDEBAR (Tidak Berubah) ================== */
+.sidebar {
+    height: 100%;
+    width: 0; 
+    position: fixed;
+    z-index: 1000; 
+    top: 0;
+    left: 0;
+    background-color: var(--WHITE);
+    overflow-x: hidden;
+    transition: 0.5s; 
+    padding-top: 60px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1em;
+    color: var(--DARK-TEXT);
+    display: block;
+    transition: 0.3s;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar a:hover {
+    background-color: #f1f1f1;
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+    border-bottom: none;
+}
+
+.sidebar-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-profile .user-name {
+    margin-top: 10px;
+    color: var(--DARK-TEXT);
+    font-size: 1.1em;
+}
+.sidebar-profile .user-id {
+    font-size: 0.8em;
+    color: var(--LIGHT-TEXT);
+}
+
+.sidebar-logout {
+    margin-top: 30px;
+    color: var(--LATE-RED) !important;
+}
+
+.overlay {
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    background-color: rgba(0,0,0,0.5);
+    display: none; 
+    transition: 0.5s;
+}
+
+/* ================== HEADER PROFILE DAN BACKGROUND BIRU (REVISI) ================== */
+.header-profile-wrapper {
+    background-color: var(--BLUE-PRIMARY);
+    padding: 20px;
+    /* **REVISI:** Tambah padding-top lebih besar untuk memisahkan dari status bar HP */
+    padding-top: 60px; 
+    padding-bottom: 100px; /* **REVISI:** Tambah padding bawah agar ada ruang putih untuk card */
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0; 
+    position: relative;
+    z-index: 5; 
+}
+
+.header-profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--WHITE);
+    margin-bottom: 0; 
+    padding: 0 10px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    cursor: pointer; 
+}
+
+.profile-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    background-color: #a0c4ff; 
+    border: 2px solid var(--WHITE);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em; 
+    font-weight: bold;
+    color: var(--WHITE);
+}
+
+.profile-placeholder.side-profile {
+    margin-bottom: 15px;
+    width: 70px;
+    height: 70px;
+    font-size: 2em;
+}
+
+.user-name {
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.user-id {
+    font-size: 0.75em;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.logout-icon {
+    font-size: 1.5em;
+    color: var(--WHITE);
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+
+/* ================== ATTENDANCE CARD (REVISI KRUSIAL) ================== */
+.attendance-card {
+    background-color: var(--WHITE);
+    border-radius: 15px;
+    
+    /* REVISI KRUSIAL: MENGECILKAN KARTU */
+    /* Padding-top dikurangi JAUH LEBIH KECIL */
+    padding-top: 30px; 
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 25px; /* Sedikit lebih kecil */
+    
+    /* REVISI KRUSIAL: Mengatur ulang margin-top agar kartu naik ke posisi yang benar */
+    /* Nilai -80px adalah perkiraan yang lebih baik untuk menempatkan kartu di bawah profil */
+    margin: -80px 20px 25px 20px; 
+    
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 10; 
+}
+
+.card-title {
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--LIGHT-TEXT);
+    /* **REVISI:** Hilangkan margin-bottom untuk memadatkan teks */
+    margin-bottom: 0; 
+}
+
+.live-time {
+    font-size: 2.5em;
+    font-weight: 800; 
+    color: var(--BLUE-PRIMARY);
+    margin-top: 5px; /* Tambah margin-top agar tidak terlalu menempel title */
+    margin-bottom: 0px; 
+}
+
+.live-date {
+    font-size: 0.9em;
+    color: var(--LIGHT-TEXT);
+    margin-bottom: 20px;
+    margin-top: 5px;
+}
+
+.office-hours {
+    font-size: 0.9em;
+    color: var(--LIGHT-TEXT);
+    margin-bottom: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee; 
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hours-range {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--DARK-TEXT);
+    margin-top: 5px;
+}
+
+.dot-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: var(--LATE-RED); 
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.clock-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-clock {
+    padding: 12px 10px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-decoration: none; 
+    text-align: center;
+    display: block;
+}
+
+.btn-clock.in {
+    background-color: var(--BLUE-PRIMARY);
+    color: var(--WHITE);
+}
+
+.btn-clock.out {
+    background-color: var(--WHITE);
+    color: var(--BLUE-PRIMARY);
+    border: 1px solid var(--BLUE-PRIMARY);
+}
+
+.btn-clock.in:hover {
+    background-color: #4072da;
+}
+.btn-clock.out:hover {
+    background-color: #f0f5ff;
+}
+
+
+/* ================== ATTENDANCE HISTORY ================== */
+.history-section {
+    padding: 20px 20px 20px 20px; 
+}
+
+.history-title {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--DARK-TEXT);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.history-title i {
+    margin-right: 8px;
+    color: var(--DARK-TEXT);
+    font-size: 1.2em;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 0.95em;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-date {
+    font-weight: 500;
+    color: var(--DARK-TEXT);
+}
+
+.history-time {
+    font-weight: 500;
+    color: var(--DARK-TEXT);
+}
+
+.history-time.late {
+    color: var(--LATE-RED); 
+    font-weight: 600;
+}
